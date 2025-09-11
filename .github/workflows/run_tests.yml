@@ -24,7 +24,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        go: ["stable", "1.23"]
+        go: ["stable"]
     steps:
       - uses: actions/checkout@v5
       - name: Setup go
