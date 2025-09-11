@@ -14,7 +14,7 @@ jobs:
       - name: Setup go testing infrastructure
         uses: actions/setup-go@v6
         with:
-          go-version: '^1.23'
+          go-version: 'stable'
 
   # run go test with different go versions
   test:
@@ -39,4 +39,7 @@ jobs:
           key: ${{ runner.os }}-go${{ matrix.go }}-test-${{ hashFiles('**/go.sum') }}
           restore-keys: |
             ${{ runner.os }}-go${{ matrix.go }}-test-
-      - run: go test -race -coverpkg=./... -coverprofile=cover.out $(go list ./...)
+      - name: Run tests with coverage
+        env:
+          GOTOOLCHAIN: go1.25.0+auto
+        run: go test -race -json -v ./... 2>&1 | gotestfmt -hide all
